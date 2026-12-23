@@ -184,7 +184,7 @@ def chart_credit_box(df):
     order = ["闲鱼", "淘宝", "孔夫子旧书网", "转转"]
     data = [df.loc[df["平台"] == p, "卖家信用评分"].values for p in order]
     fig, ax = plt.subplots(figsize=(9, 5))
-    box = ax.boxplot(data, labels=order, patch_artist=True, widths=0.55,
+    box = ax.boxplot(data, tick_labels=order, patch_artist=True, widths=0.55,
                      medianprops=dict(color="#333333", linewidth=1.5))
     for patch, platform in zip(box["boxes"], order):
         patch.set_facecolor(PLATFORM_COLORS[platform])
